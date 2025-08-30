@@ -1,0 +1,79 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName="Choose Your Destination" %}
+
+{% block content %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link"  href="/index.html">Start page</a>
+    </li>
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link" href="/destination">Select destination</a>
+    </li>
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link" href="/personal-details">Personal details</a>
+    </li>
+  </ol>
+</nav>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-l">Check your answers before sending your application</h1>
+           <h2 class="govuk-heading-m">Destination details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Destination
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['destination'] }}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="/destination">Change<span class="govuk-visually-hidden">destination details</span></a>
+            </dd>
+          </div>
+        </dl>
+        <h2 class="govuk-heading-m">Personal details</h2>
+        <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+        <dl class="govuk-summary-list">
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Full name</dt>
+    <dd class="govuk-summary-list__value">{{ fullName }}</dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/personal-details">Change<span class="govuk-visually-hidden"> full name</span></a>
+    </dd>
+  </div>
+
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Address</dt>
+    <dd class="govuk-summary-list__value">
+      {{ addressLine1 }}<br>
+      {{ addressLine2 }}<br>
+      {{ addressTown }}<br>
+      {{ addressCounty }}<br>
+      {{ addressPostcode }}
+    </dd>
+    <dd class="govuk-summary-list__actions">
+      <a class="govuk-link" href="/personal-details">Change<span class="govuk-visually-hidden"> address</span></a>
+    </dd>
+  </div>
+
+</dl>
+
+        </dl>
+     
+        <h2 class="govuk-heading-m">Now send your application</h2>
+        <p class="govuk-body">By submitting this application you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
+        <form action="/check-answers-page" method="post" novalidate>
+          <input type="hidden" name="answers-checked" value="true">
+          <button type="submit" class="govuk-button" data-module="govuk-button">
+            Accept and send
+          </button>
+        </form>
+</div>
+    
+  </div>
+</div>
+{% endblock %}
+

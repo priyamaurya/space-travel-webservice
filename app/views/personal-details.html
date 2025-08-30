@@ -1,0 +1,133 @@
+{% extends "layouts/main.html" %}
+{% set pageName="Personal details" %}
+
+{% block content %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link" href="/index.html">Start page</a>
+    </li>
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link" href="/destination">Select destination</a>
+    </li>
+  </ol>
+</nav>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <!-- Error summary -->
+    <div class="govuk-error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">
+        There is a problem
+      </h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          {% for err in errors %}
+          <li><a href="#{{ err.field }}">{{ err.message }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <form action="/personal-details" method="post" novalidate>
+      
+      <div class="govuk-form-group {% if errors.fullName %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="fullName">Full name</label>
+        {% if errors.fullName %}
+        <span id="fullName-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.fullName }}
+        </span>
+        {% endif %}
+        <input
+          class="govuk-input"
+          id="fullName"
+          name="fullName"
+          type="text"
+          value="{{ data['fullName'] }}"
+          aria-describedby="{% if errors.fullName %}fullName-error{% endif %}"
+        />
+      </div>
+
+      <div class="govuk-form-group {% if errors.addressLine1 %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="addressLine1">Address line 1</label>
+        {% if errors.addressLine1 %}
+        <span id="addressLine1-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.addressLine1 }}
+        </span>
+        {% endif %}
+        <input
+          class="govuk-input"
+          id="addressLine1"
+          name="addressLine1"
+          type="text"
+          value="{{ data['addressLine1'] }}"
+          aria-describedby="{% if errors.addressLine1 %}addressLine1-error{% endif %}"
+        />
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="addressLine2">Address line 2 (optional)</label>
+        <input
+          class="govuk-input"
+          id="addressLine2"
+          name="addressLine2"
+          type="text"
+          value="{{ data['addressLine2'] }}"
+        />
+      </div>
+
+      <div class="govuk-form-group {% if errors.addressTown %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="addressTown">Town or city</label>
+        {% if errors.addressTown %}
+        <span id="addressTown-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.addressTown }}
+        </span>
+        {% endif %}
+        <input
+          class="govuk-input"
+          id="addressTown"
+          name="addressTown"
+          type="text"
+          value="{{ data['addressTown'] }}"
+          aria-describedby="{% if errors.addressTown %}addressTown-error{% endif %}"
+        />
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="addressCounty">County (optional)</label>
+        <input
+          class="govuk-input"
+          id="addressCounty"
+          name="addressCounty"
+          type="text"
+          value="{{ data['addressCounty'] }}"
+        />
+      </div>
+
+      <div class="govuk-form-group {% if errors.addressPostcode %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="addressPostcode">Postcode</label>
+        {% if errors.addressPostcode %}
+        <span id="addressPostcode-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.addressPostcode }}
+        </span>
+        {% endif %}
+        <input
+          class="govuk-input govuk-input--width-10"
+          id="addressPostcode"
+          name="addressPostcode"
+          type="text"
+          value="{{ data['addressPostcode'] }}"
+          aria-describedby="{% if errors.addressPostcode %}addressPostcode-error{% endif %}"
+        />
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Save and continue
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
